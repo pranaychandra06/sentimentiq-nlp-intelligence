@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SentimentIQ | NLP Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i data-lucide="brain-circuit"></i>
+            </div>
+
+            <div>
+                <h2>SentimentIQ</h2>
+                <p>NLP Intelligence</p>
+            </div>
+
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+
+            <button class="nav-item active"
+                    data-page="overview">
+
+                <i data-lucide="layout-dashboard"></i>
+                Overview
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="analysis">
+
+                <i data-lucide="scan-text"></i>
+                Text Analysis
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="bulk">
+
+                <i data-lucide="files"></i>
+                Bulk Analysis
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="history">
+
+                <i data-lucide="history"></i>
+                Analysis History
+
+            </button>
+
+            <button class="nav-item"
+                    data-page="about">
+
+                <i data-lucide="info"></i>
+                About Project
+
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <span class="status-dot"></span>
+            <span id="systemStatus">Checking system</span>
+
+            <hr>
+
+            <strong>Kankala Pranay Chandra</strong>
+
+            <p>QSkill Python Development</p>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h3>Sentiment Intelligence Platform</h3>
+                <p>Natural Language Processing Dashboard</p>
+            </div>
+
+            <span class="version">VERSION 1.0</span>
+
+        </header>
+
+        <!-- OVERVIEW -->
+
+        <section id="overview" class="page active">
+
+            <div class="hero">
+
+                <span class="eyebrow">NLP ANALYTICS</span>
+
+                <h1>Understand the emotion behind text.</h1>
+
+                <p>
+                    Transform customer feedback, reviews
+                    and opinions into actionable insights.
+                </p>
+
+                <button class="primary"
+                        data-go="analysis">
+
+                    Start Analysis
+
+                </button>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <i data-lucide="activity"></i>
+                    <p>Total Analyses</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+
+                <div class="stat-card positive">
+                    <i data-lucide="smile"></i>
+                    <p>Positive</p>
+                    <h2 id="positiveCount">0</h2>
+                </div>
+
+                <div class="stat-card negative">
+                    <i data-lucide="frown"></i>
+                    <p>Negative</p>
+                    <h2 id="negativeCount">0</h2>
+                </div>
+
+                <div class="stat-card neutral">
+                    <i data-lucide="meh"></i>
+                    <p>Neutral</p>
+                    <h2 id="neutralCount">0</h2>
+                </div>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="panel">
+
+                    <h3>Sentiment Distribution</h3>
+
+                    <div class="chart-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>Sentiment Comparison</h3>
+
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid two-columns">
+
+                <div class="stat-card">
+                    <p>Average Polarity</p>
+                    <h2 id="avgPolarity">0.00</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Subjectivity</p>
+                    <h2 id="avgSubjectivity">0.00</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TEXT ANALYSIS -->
+
+        <section id="analysis" class="page">
+
+            <div class="page-heading">
+
+                <h1>Text Analysis</h1>
+
+                <p>Analyze the sentiment of English text.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <label for="textInput">Enter your text</label>
+
+                <textarea id="textInput"
+                          maxlength="10000"
+                          placeholder="Enter a review, feedback or any English text..."></textarea>
+
+                <p class="muted" id="charCount">
+                    0 / 10000 characters
+                </p>
+
+                <div class="sample-buttons">
+
+                    <button class="secondary sample"
+                            data-text="I absolutely love this product. It is wonderful and amazing!">
+                        Positive Example
+                    </button>
+
+                    <button class="secondary sample"
+                            data-text="This is a terrible product. I hate the poor quality.">
+                        Negative Example
+                    </button>
+
+                    <button class="secondary sample"
+                            data-text="The meeting starts at 10 AM.">
+                        Neutral Example
+                    </button>
+
+                </div>
+
+                <button id="analyzeButton" class="primary">
+
+                    <i data-lucide="sparkles"></i>
+                    Analyze Sentiment
+
+                </button>
+
+                <p id="analysisError" class="error"></p>
+
+            </div>
+
+            <div id="resultPanel" hidden>
+
+                <div class="panel">
+
+                    <h3>Analysis Result</h3>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <p>Sentiment</p>
+                            <h2 id="resultSentiment">-</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Polarity</p>
+                            <h2 id="resultPolarity">-</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Subjectivity</p>
+                            <h2 id="resultSubjectivity">-</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Intensity</p>
+                            <h2 id="resultIntensity">-</h2>
+                        </div>
+
+                    </div>
+
+                    <h4>Polarity Spectrum</h4>
+
+                    <div class="spectrum">
+
+                        <div id="polarityMarker"
+                             class="marker"></div>
+
+                    </div>
+
+                    <div class="spectrum-labels">
+                        <span>Negative -1</span>
+                        <span>Neutral 0</span>
+                        <span>Positive +1</span>
+                    </div>
+
+                    <p id="resultWords" class="muted"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BULK ANALYSIS -->
+
+        <section id="bulk" class="page">
+
+            <div class="page-heading">
+                <h1>Bulk Analysis</h1>
+                <p>Analyze multiple text records from a CSV.</p>
+            </div>
+
+            <div class="panel">
+
+                <div class="upload-box">
+
+                    <i data-lucide="cloud-upload"></i>
+
+                    <h3>Upload CSV Dataset</h3>
+
+                    <p>
+                        Required column: text.
+                        Maximum 1,000 rows and 5 MB.
+                    </p>
+
+                    <input type="file"
+                           id="csvFile"
+                           accept=".csv">
+
+                </div>
+
+                <button class="primary" id="bulkButton">
+                    Analyze Dataset
+                </button>
+
+                <p id="bulkError" class="error"></p>
+
+            </div>
+
+            <div id="bulkResult" class="panel" hidden>
+
+                <h3>Bulk Analysis Results</h3>
+
+                <p id="bulkSummary"></p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Text</th>
+                                <th>Sentiment</th>
+                                <th>Polarity</th>
+                                <th>Subjectivity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bulkTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+
+        <section id="history" class="page">
+
+            <div class="page-heading">
+
+                <h1>Analysis History</h1>
+
+                <p>View and export saved analyses.</p>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="toolbar">
+
+                    <input id="historySearch"
+                           type="search"
+                           placeholder="Search analyses...">
+
+                    <select id="historyFilter">
+
+                        <option value="All">All Sentiments</option>
+                        <option value="Positive">Positive</option>
+                        <option value="Negative">Negative</option>
+                        <option value="Neutral">Neutral</option>
+
+                    </select>
+
+                    <button class="secondary"
+                            id="exportButton">
+
+                        Export CSV
+
+                    </button>
+
+                    <button class="danger"
+                            id="clearButton">
+
+                        Clear History
+
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Text</th>
+                                <th>Sentiment</th>
+                                <th>Polarity</th>
+                                <th>Subjectivity</th>
+                                <th>Date (UTC)</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyTable"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+
+        <section id="about" class="page">
+
+            <div class="page-heading">
+
+                <h1>About SentimentIQ</h1>
+
+                <p>QSkill Python Development Internship</p>
+
+            </div>
+
+            <div class="panel about-content">
+
+                <h3>Project Objective</h3>
+
+                <p>
+                    Analyze English text using Natural
+                    Language Processing and classify
+                    sentiment as positive, negative or neutral.
+                </p>
+
+                <h3>Technology Stack</h3>
+
+                <div class="tech-tags">
+
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>TextBlob</span>
+                    <span>SQLite</span>
+                    <span>Pandas</span>
+                    <span>JavaScript</span>
+                    <span>Chart.js</span>
+                    <span>Pytest</span>
+
+                </div>
+
+                <h3>Polarity</h3>
+
+                <p>
+                    Ranges from -1 to +1.
+                    Negative values indicate negative sentiment,
+                    positive values indicate positive sentiment.
+                </p>
+
+                <h3>Subjectivity</h3>
+
+                <p>
+                    Ranges from 0 to 1.
+                    Higher values indicate more subjective text.
+                </p>
+
+                <h3>Limitations</h3>
+
+                <p>
+                    TextBlob is primarily suitable for English.
+                    Sarcasm, slang and complex context may
+                    produce inaccurate results.
+                </p>
+
+                <h3>Developer</h3>
+
+                <p>Kankala Pranay Chandra</p>
+
+                <a href="https://github.com/pranaychandra06"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    GitHub Profile
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            SentimentIQ © 2026 |
+            Developed by Kankala Pranay Chandra
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>
